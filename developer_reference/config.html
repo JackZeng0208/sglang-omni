@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Nov 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 06, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -310,6 +310,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/tencent.html">Tencent</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/auk.html">AuK</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/hy_simulmt.html">Hy-SimulMT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/musetalk.html">MuseTalk</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/zyphra.html">Zyphra</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -331,6 +332,10 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/fireredteam.html">FireRedTeam</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/firered_tts3.html">FireRedTTS3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/haru.html">Haru</a></li>
 </ul>
 </details></li>
 </ul>
@@ -364,6 +369,7 @@
 <li class="toctree-l1"><a class="reference internal" href="reference_encode_service.html">Reference Encode Service</a></li>
 <li class="toctree-l1"><a class="reference internal" href="profiler.html">Request-level profiler</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qwen3_asr_concurrency_profile.html">Qwen3-ASR High-Concurrency Benchmark and Bottleneck Profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qwen3_asr_dflash_benchmarks.html">Qwen3-ASR DFlash Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="full_duplex_guide.html">Full-Duplex Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tts_bench.html">TTS benchmark runbook</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tts_model_integration.html">TTS Model Integration</a></li>
@@ -608,6 +614,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declarative-config">Declarative Config</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consumer-groups">Consumer Groups</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-values-yaml-and-cli">Setting Values: YAML and CLI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">Metrics</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stageconfig-reference"><code class="docutils literal notranslate"><span class="pre">StageConfig</span></code> Reference</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipelineconfig-reference"><code class="docutils literal notranslate"><span class="pre">PipelineConfig</span></code> Reference</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-fusion">Stage Fusion</a></li>
@@ -758,8 +765,14 @@ the entry. <code class="docutils literal notranslate"><span class="pre">sgl-omni
 source is merged, so the model path and TP size that launch decide it: only
 for that entry’s model path, with or without an <code class="docutils literal notranslate"><span class="pre">&#64;&lt;revision&gt;</span></code> pin, or a
 Hugging Face cache snapshot of it, only on CUDA, and only to a stage with
-<code class="docutils literal notranslate"><span class="pre">tp_size</span></code> 1 that sets neither <code class="docutils literal notranslate"><span class="pre">disable_speculative_decoding</span></code> nor a
-<code class="docutils literal notranslate"><span class="pre">speculative_algorithm</span></code> other than the entry’s. Like the TP derivation, it
+<code class="docutils literal notranslate"><span class="pre">tp_size</span></code> 1, or at most the entry’s <code class="docutils literal notranslate"><span class="pre">max_default_on_tp_size</span></code>, that sets neither <code class="docutils literal notranslate"><span class="pre">disable_speculative_decoding</span></code>,
+<code class="docutils literal notranslate"><span class="pre">enable_mixed_chunk</span></code> nor a <code class="docutils literal notranslate"><span class="pre">speculative_algorithm</span></code> other than the entry’s. An entry with
+<code class="docutils literal notranslate"><span class="pre">max_default_on_running_requests</span></code> goes only to a stage whose
+<code class="docutils literal notranslate"><span class="pre">max_running_requests</span></code> is set and at most that. An entry with
+<code class="docutils literal notranslate"><span class="pre">min_default_on_gpu_memory_gib</span></code> goes only to a stage whose every GPU reports at
+least that much total memory, reading the GPUs from its process’s
+<code class="docutils literal notranslate"><span class="pre">replica_devices</span></code> when those are set; a GPU whose memory cannot be read counts
+as too small. Like the TP derivation, it
 fills only the <code class="docutils literal notranslate"><span class="pre">speculative_*</span></code> keys no source set.
 <code class="docutils literal notranslate"><span class="pre">sgl-omni</span> <span class="pre">config</span> <span class="pre">resolve</span></code> shows these keys and the engine block as written,
 and the pinned revision is added when the stage’s server args are built.
@@ -820,6 +833,30 @@ flag left; a dotted per-stage spelling overrides it without being a conflict.</p
 with the same arguments would use (<code class="docutils literal notranslate"><span class="pre">--show</span> <span class="pre">config|diff|provenance</span></code>), and
 <code class="docutils literal notranslate"><span class="pre">sgl-omni</span> <span class="pre">config</span> <span class="pre">explain</span> <span class="pre">PATH</span></code> names the source that set a value and what it
 overrode. Both run the same merge as <code class="docutils literal notranslate"><span class="pre">serve</span></code>.</p>
+</section>
+<section id="metrics">
+<h2>Metrics<a class="headerlink" href="#metrics" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">engine.enable_metrics:</span> <span class="pre">true</span></code> on an SGLang engine stage makes <code class="docutils literal notranslate"><span class="pre">sgl-omni</span> <span class="pre">serve</span></code>
+export that stage’s scheduler metrics in Prometheus format at <code class="docutils literal notranslate"><span class="pre">/metrics</span></code>. To
+turn it on for every engine stage:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">shared</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">select</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">engine</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">engine</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enable_metrics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<p>or per stage, <code class="docutils literal notranslate"><span class="pre">--thinker.engine.enable_metrics</span> <span class="pre">true</span></code>. Each series carries a
+<code class="docutils literal notranslate"><span class="pre">stage</span></code> label with the stage name, besides SGLang’s <code class="docutils literal notranslate"><span class="pre">model_name</span></code> and rank
+labels, so two stages of one model stay apart. The launch adds it whether it
+starts from <code class="docutils literal notranslate"><span class="pre">sgl-omni</span> <span class="pre">serve</span></code> or <code class="docutils literal notranslate"><span class="pre">launch_server</span></code>, other <code class="docutils literal notranslate"><span class="pre">extra_metric_labels</span></code>
+are kept but cannot replace <code class="docutils literal notranslate"><span class="pre">stage</span></code>, and <code class="docutils literal notranslate"><span class="pre">sgl-omni</span> <span class="pre">config</span> <span class="pre">resolve</span></code> shows it.
+With a speculative draft, <code class="docutils literal notranslate"><span class="pre">sglang:spec_accept_length</span></code> is the mean number of
+tokens each verify step keeps and <code class="docutils literal notranslate"><span class="pre">sglang:spec_accept_rate</span></code> the share of
+proposed draft tokens accepted. SGLang updates these gauges each time it logs
+decode stats (every 40 decode steps by default), so a falling acceptance
+length shows a draft that has stopped paying off on the traffic it serves.
+Without <code class="docutils literal notranslate"><span class="pre">enable_metrics</span></code> on any stage, <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> is not served.</p>
 </section>
 <section id="stageconfig-reference">
 <h2><code class="docutils literal notranslate"><span class="pre">StageConfig</span></code> Reference<a class="headerlink" href="#stageconfig-reference" title="Link to this heading">#</a></h2>
@@ -1199,6 +1236,7 @@ inside one pipeline.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declarative-config">Declarative Config</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consumer-groups">Consumer Groups</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-values-yaml-and-cli">Setting Values: YAML and CLI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">Metrics</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stageconfig-reference"><code class="docutils literal notranslate"><span class="pre">StageConfig</span></code> Reference</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipelineconfig-reference"><code class="docutils literal notranslate"><span class="pre">PipelineConfig</span></code> Reference</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-fusion">Stage Fusion</a></li>
@@ -1243,7 +1281,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 28, 2026.
+  Last updated on Dec 06, 2026.
   <br/>
 </p>
   </div>

@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Nov 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 06, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -310,6 +310,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/tencent.html">Tencent</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/auk.html">AuK</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/hy_simulmt.html">Hy-SimulMT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/musetalk.html">MuseTalk</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/zyphra.html">Zyphra</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -331,6 +332,10 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/fireredteam.html">FireRedTeam</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/firered_tts3.html">FireRedTTS3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/haru.html">Haru</a></li>
 </ul>
 </details></li>
 </ul>
@@ -364,6 +369,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/reference_encode_service.html">Reference Encode Service</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/profiler.html">Request-level profiler</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_concurrency_profile.html">Qwen3-ASR High-Concurrency Benchmark and Bottleneck Profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_dflash_benchmarks.html">Qwen3-ASR DFlash Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/full_duplex_guide.html">Full-Duplex Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_bench.html">TTS benchmark runbook</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_model_integration.html">TTS Model Integration</a></li>
@@ -792,7 +798,7 @@ mono 16 kHz PCM16 packets, finalize a segment with <code class="docutils literal
 or server VAD, and read <code class="docutils literal notranslate"><span class="pre">transcription.segment</span></code> events until
 <code class="docutils literal notranslate"><span class="pre">transcription.completed</span></code>. Session options, partial-update semantics, and
 rollback behavior are documented in the
-<a class="reference internal" href="../cookbook/qwen3_asr.html#live-pcm-transcription"><span class="std std-ref">Qwen3-ASR cookbook</span></a>.</p></li>
+<a class="reference internal" href="../cookbook/qwen3_asr.html#realtime-transcription-websocket"><span class="std std-ref">Qwen3-ASR cookbook</span></a>.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">/v1/realtime?model=...</span></code></strong> — Nemotron 3.5 ASR uses this native path. Send
 mono 16 kHz PCM16 and read text output; it has no VAD, manual commit, language
 field, or <code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code>.</p></li>
@@ -861,7 +867,7 @@ the complete transcript, so it is safe to use it as the final result:</p>
 <h3>Live Audio over WebSocket<a class="headerlink" href="#live-audio-over-websocket" title="Link to this heading">#</a></h3>
 <p>A complete WebSocket client that appends PCM packets, commits a segment, and
 reads the completed transcript is in the
-<a class="reference internal" href="../cookbook/qwen3_asr.html#live-pcm-transcription"><span class="std std-ref">Qwen3-ASR cookbook</span></a>.
+<a class="reference internal" href="../cookbook/qwen3_asr.html#realtime-transcription-websocket"><span class="std std-ref">Qwen3-ASR cookbook</span></a>.
 The session takes PCM16 packets as they arrive, so decode other formats first.</p>
 </section>
 </section>
@@ -987,13 +993,13 @@ applies to transcription only.</p>
 <section id="benchmarking">
 <h2>Benchmarking<a class="headerlink" href="#benchmarking" title="Link to this heading">#</a></h2>
 <p>The shared ASR benchmark sweeps concurrency on SeedTTS reference audio through
-<code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code>. It defaults to Qwen3-ASR and accepts other
-checkpoints through <code class="docutils literal notranslate"><span class="pre">--model-path</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>benchmarks.eval.benchmark_asr_seedtts<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--model-path<span class="w"> </span>Qwen/Qwen3-ASR-1.7B<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--concurrencies<span class="w"> </span><span class="m">1</span>,2,4,8,16,32,64<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--repeats<span class="w"> </span><span class="m">3</span><span class="w"> </span>--warmup
+<code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code>. Without <code class="docutils literal notranslate"><span class="pre">--model</span></code> it requests the first model the
+server lists:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>benchmarks<span class="w"> </span>run<span class="w"> </span>asr/seedtts-en<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--base-url<span class="w"> </span>http://127.0.0.1:8000<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model<span class="w"> </span>Qwen/Qwen3-ASR-1.7B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--concurrency<span class="w"> </span><span class="m">1</span>,2,4,8,16,32,64<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--repeats<span class="w"> </span><span class="m">3</span><span class="w"> </span>--cache<span class="w"> </span>warm
 </pre></div>
 </div>
 <p>The report includes RTF (processing time divided by audio duration) and RTFx
@@ -1124,7 +1130,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 28, 2026.
+  Last updated on Dec 06, 2026.
   <br/>
 </p>
   </div>
