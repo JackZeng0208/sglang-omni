@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Dec 06, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -335,6 +335,11 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/haru.html">Haru</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/other.html">Other</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/ellsa2.html">ELLSA 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/miburi.html">MIBURI</a></li>
 </ul>
 </details></li>
 </ul>
@@ -651,8 +656,7 @@ tag. Diff it against the current tag first, and resolve the <code class="docutil
 image for the tag to a digest; the size of the bump follows from whether
 torch, CUDA or Python moved, not from the SGLang version number.</p>
 <p>Omni mirrors these pins in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>: <code class="docutils literal notranslate"><span class="pre">sglang</span></code>, <code class="docutils literal notranslate"><span class="pre">torch</span></code>,
-<code class="docutils literal notranslate"><span class="pre">torchvision</span></code>, <code class="docutils literal notranslate"><span class="pre">torchcodec</span></code>, <code class="docutils literal notranslate"><span class="pre">flashinfer_python[cu13]</span></code>, <code class="docutils literal notranslate"><span class="pre">flash-attn-4</span></code>,
-<code class="docutils literal notranslate"><span class="pre">kernels</span></code>, <code class="docutils literal notranslate"><span class="pre">numba</span></code>, <code class="docutils literal notranslate"><span class="pre">transformers</span></code>, and <code class="docutils literal notranslate"><span class="pre">torchaudio</span></code> when upstream moves it.
+<code class="docutils literal notranslate"><span class="pre">torchvision</span></code>, <code class="docutils literal notranslate"><span class="pre">torchcodec</span></code>, <code class="docutils literal notranslate"><span class="pre">flashinfer_python[cu13]</span></code>, <code class="docutils literal notranslate"><span class="pre">kernels</span></code>, <code class="docutils literal notranslate"><span class="pre">numba</span></code>, <code class="docutils literal notranslate"><span class="pre">transformers</span></code>, and <code class="docutils literal notranslate"><span class="pre">torchaudio</span></code> when upstream moves it.
 <code class="docutils literal notranslate"><span class="pre">sglang-kernel</span></code> is not pinned by Omni; it comes with the image. Every
 comment that says a pin matches the sglang stack marks a line to revisit.</p>
 <p>The other places a version lives:</p>
@@ -802,11 +806,9 @@ inside that cache and are read through <code class="docutils literal notranslate
 that upstream no longer builds for its own models is a surface to re-check at
 every bump: its base-class contract moves with the one upstream does build.</p>
 <p><strong>The vendor layer.</strong> <code class="docutils literal notranslate"><span class="pre">sglang_omni/vendor/sglang/layers.py</span></code> patches
-<code class="docutils literal notranslate"><span class="pre">RMSNorm.forward_cuda</span></code>, <code class="docutils literal notranslate"><span class="pre">models.py</span></code> patches <code class="docutils literal notranslate"><span class="pre">apply_qk_norm</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">flashattention_backend.py</span></code> patches <code class="docutils literal notranslate"><span class="pre">FlashAttentionBackend.__init__</span></code> for
-DSpark drafts, installed by the bootstrap only when a DSpark draft is set;
-the module docstrings state what each patch does, and <code class="docutils literal notranslate"><span class="pre">models.py</span></code> and
-<code class="docutils literal notranslate"><span class="pre">flashattention_backend.py</span></code> the condition for removing it. Check that the wrapped upstream body still has the shape the
+<code class="docutils literal notranslate"><span class="pre">RMSNorm.forward_cuda</span></code> and <code class="docutils literal notranslate"><span class="pre">models.py</span></code> patches <code class="docutils literal notranslate"><span class="pre">apply_qk_norm</span></code>; the module
+docstrings state what each patch does, and <code class="docutils literal notranslate"><span class="pre">models.py</span></code> the condition for
+removing it. Check that the wrapped upstream body still has the shape the
 patch assumes (a dispatch rewrite upstream can route around a patched method
 without an error) and that <code class="docutils literal notranslate"><span class="pre">tests/unit_test/vendor/</span></code> still pins it.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">ServerArgs</span></code> mutation.</strong> <code class="docutils literal notranslate"><span class="pre">build_sglang_server_args</span></code> constructs the record
@@ -922,7 +924,7 @@ scheduler.</p></li>
 </section>
 <section id="the-ci-image">
 <h2>The CI image<a class="headerlink" href="#the-ci-image" title="Link to this heading">#</a></h2>
-<p>GPU CI runs inside <code class="docutils literal notranslate"><span class="pre">hongccc/sglang-omni</span></code>, pinned by digest in every
+<p>GPU CI runs inside <code class="docutils literal notranslate"><span class="pre">zhaochenyang20/sglang-omni</span></code>, pinned by digest in every
 workflow. The base image installs its Python with uv, so <code class="docutils literal notranslate"><span class="pre">/usr/bin/python3</span></code>
 is a wrapper for the <code class="docutils literal notranslate"><span class="pre">/opt/sglang</span></code> interpreter; the CI virtualenv is created
 from <code class="docutils literal notranslate"><span class="pre">/opt/sglang/bin/python3</span></code> with system site-packages and
@@ -957,6 +959,12 @@ the workflows. CI on the branch means nothing
 until the workflows point at the new image: on the old one the setup step
 installs the new torch into the virtualenv and nothing after that reflects
 the shipped stack.</p>
+<p>Omni CI takes its workflow files from <code class="docutils literal notranslate"><span class="pre">main</span></code>, so the bump’s own pull request
+still starts the old image: its setup job stops at the check that Torch and
+FlashInfer come from the image, and every GPU stage is skipped. To run those
+stages on the new image before the merge, push the branch to this repository
+and start Omni CI on it by manual dispatch, with the CI labels in the
+<code class="docutils literal notranslate"><span class="pre">ci_labels</span></code> input. A dispatch reads the branch’s workflow files.</p>
 <p>When only SGLang and the wheels it pins move (<code class="docutils literal notranslate"><span class="pre">sglang-kernel</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sgl-deep-gemm</span></code>), the image stays. The setup step installs those pins into the
 virtualenv, whose site-packages precede the image’s, and they are the same
@@ -1104,7 +1112,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 06, 2026.
+  Last updated on Dec 09, 2026.
   <br/>
 </p>
   </div>

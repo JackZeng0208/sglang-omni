@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Dec 06, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -336,6 +336,11 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/haru.html">Haru</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/other.html">Other</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/ellsa2.html">ELLSA 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/miburi.html">MIBURI</a></li>
 </ul>
 </details></li>
 </ul>
@@ -678,7 +683,7 @@
 <p>Run the host block on the host before Step 1, and again in every new host shell. Change only <code class="docutils literal notranslate"><span class="pre">GPU</span></code> and <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GPU</span><span class="o">=</span><span class="m">0</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">HF_TOKEN</span><span class="o">=</span>hf_your_token_here
-<span class="nb">export</span><span class="w"> </span><span class="nv">IMAGE</span><span class="o">=</span>hongccc/sglang-omni@sha256:d2fbd80ec42c8a6d9dff4b8a4fdbee35d50c5a1b41aa8dc872925da6e0c82f6a
+<span class="nb">export</span><span class="w"> </span><span class="nv">IMAGE</span><span class="o">=</span>zhaochenyang20/sglang-omni@sha256:d4ed7e54a7a2c8a0055c2febc473879b973a9073215032f3a95eaa687a3468ef
 <span class="nb">export</span><span class="w"> </span><span class="nv">CPUSET</span><span class="o">=</span><span class="k">$(</span>cat<span class="w"> </span>/sys/bus/pci/devices/<span class="k">$(</span>nvidia-smi<span class="w"> </span>-i<span class="w"> </span><span class="nv">$GPU</span><span class="w"> </span>--query-gpu<span class="o">=</span>pci.bus_id<span class="w"> </span>--format<span class="o">=</span>csv,noheader<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-c<span class="w"> </span><span class="m">13</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>A-F<span class="w"> </span>a-f<span class="k">)</span>/local_cpulist<span class="k">)</span>
 <span class="nb">echo</span><span class="w"> </span><span class="nv">$CPUSET</span>
 </pre></div>
@@ -791,7 +796,7 @@ git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w">
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>--exclude-editable<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$OUT</span>/freeze.txt
 </pre></div>
 </div>
-<p>CI sets <code class="docutils literal notranslate"><span class="pre">SGLANG_OMNI_TORCH_COMPILE_DEFAULT=0</span></code>. Without it, every model that does not set compile itself (Qwen3-ASR, Whisper, Fun-ASR) runs <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code>. MOSS-Transcribe-Diarize turns compile on itself. <code class="docutils literal notranslate"><span class="pre">TORCHINDUCTOR_CACHE_DIR</span></code> keeps its compile cache on the <code class="docutils literal notranslate"><span class="pre">/work</span></code> mount, so it survives a new container. Delete that directory to measure a cold start. <code class="docutils literal notranslate"><span class="pre">SGLANG_OMNI_STARTUP_TIMEOUT=1800</span></code> raises the server’s own startup limit from 600 s. On a host with few CPU cores, a cold Whisper start can spend more than 600 s capturing CUDA graphs.</p>
+<p>CI sets <code class="docutils literal notranslate"><span class="pre">SGLANG_OMNI_TORCH_COMPILE_DEFAULT=0</span></code>. Without it, every model that does not set compile itself (Fun-ASR) runs <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code>. Qwen3-ASR and MOSS-Transcribe-Diarize turn compile on themselves, and Whisper disables <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code> by default itself. <code class="docutils literal notranslate"><span class="pre">TORCHINDUCTOR_CACHE_DIR</span></code> keeps its compile cache on the <code class="docutils literal notranslate"><span class="pre">/work</span></code> mount, so it survives a new container. Delete that directory to measure a cold start. <code class="docutils literal notranslate"><span class="pre">SGLANG_OMNI_STARTUP_TIMEOUT=1800</span></code> raises the server’s own startup limit from 600 s for slow cold starts on models that compile.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">find</span></code> line stops every server left over from an earlier run. The block must print <code class="docutils literal notranslate"><span class="pre">GPU_FREE</span></code>. If it does not, run <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">restart</span> <span class="pre">asr-bench</span></code> on the host, reattach as in Step 1, and run this step again. The block deletes earlier results of the same run, so a run is always redone whole.</p>
 </section>
 <section id="step-5-run-seedtts-asr">
@@ -1185,7 +1190,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 06, 2026.
+  Last updated on Dec 09, 2026.
   <br/>
 </p>
   </div>

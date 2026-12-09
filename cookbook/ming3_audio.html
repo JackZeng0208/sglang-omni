@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Dec 06, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -336,6 +336,11 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="haru.html">Haru</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/other.html">Other</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ellsa2.html">ELLSA 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miburi.html">MIBURI</a></li>
 </ul>
 </details></li>
 </ul>
@@ -744,7 +749,7 @@
 <ul class="simple">
 <li><p>Verifying on the Kimi delta attention layers records each proposed token’s inputs in a ring buffer and folds the accepted prefix into the state (<code class="docutils literal notranslate"><span class="pre">--thinker.engine.enable_linear_replayssm_spec</span></code>, on by default with the draft).</p></li>
 <li><p>SeedTTS English WER is 1.227% and Chinese CER 0.747% with the draft, against 1.219% and 0.741% without it. One at a time at TP 2, MTP output is identical to the server without a draft; at TP 4, greedy chat answers with MTP diverge from it after about 90 characters, with the same transcription WER and MMSU accuracy. The draft’s is identical on 81 of 84 held-out transcripts and differs more on long answers. At 8 at a time, both agree with the server without a draft on 263-264 of 280 transcripts, because greedy decoding on this thinker depends on the batch.</p></li>
-<li><p>The draft decodes synchronously. Keep <code class="docutils literal notranslate"><span class="pre">repetition_penalty=1</span></code>. The draft rejects a request <code class="docutils literal notranslate"><span class="pre">seed</span></code> when sampling; greedy and one-token requests still accept a seed. Standalone speech synthesis is unaffected.</p></li>
+<li><p>The draft decodes synchronously. On CUDA, verify applies <code class="docutils literal notranslate"><span class="pre">repetition_penalty</span></code> to each verified position over the output so far and the proposals before it. The draft rejects a request <code class="docutils literal notranslate"><span class="pre">seed</span></code> when sampling; greedy and one-token requests still accept a seed. Standalone speech synthesis is unaffected.</p></li>
 </ul>
 </section>
 <section id="transcription">
@@ -960,7 +965,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 06, 2026.
+  Last updated on Dec 09, 2026.
   <br/>
 </p>
   </div>
