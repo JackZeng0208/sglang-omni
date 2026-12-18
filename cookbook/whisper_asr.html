@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=7f7c277e"></script>
+    <script src="../_static/documentation_options.js?v=83a61292"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,19 +52,19 @@
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'cookbook/whisper_asr';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../_static/js/sidebar_company_toggle.js?v=4014cbb0"></script>
+    <script src="../_static/js/sidebar_company_toggle.js?v=a607c0d6"></script>
     <script src="../_static/js/qwen3_omni_server_generator.js?v=d7738e8a"></script>
     <script src="../_static/js/ming_omni_server_generator.js?v=7979a72f"></script>
     <script src="../_static/js/voxt_anim.js?v=29b2ca9c"></script>
     <link rel="icon" href="../_static/logo.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="NVIDIA" href="companies/nvidia.html" />
+    <link rel="next" title="OpenBMB" href="companies/openbmb.html" />
     <link rel="prev" title="OpenAI" href="companies/openai.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  <meta name="docsearch:version" content="0.3.0" />
+    <meta name="docbuild:last-update" content="Dec 18, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -247,64 +247,107 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbook</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/qwen.html">Qwen</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="qwen3_tts.html">Qwen3-TTS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qwen3_omni.html">Qwen3-Omni</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qwen3_asr.html">Qwen3-ASR</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/autoark_ai.html">AutoArk AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="arkasr.html">ARK-ASR-3B</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/openmoss.html">OpenMOSS</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="moss_tts.html">MOSS-TTS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="moss_tts_local.html">MOSS-TTS-Local</a></li>
-<li class="toctree-l2"><a class="reference internal" href="moss_transcribe_diarize.html">MOSS-Transcribe-Diarize</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="companies/openai.html">OpenAI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Whisper ASR</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/nvidia.html">NVIDIA</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="nemotron3_5_asr.html">Nemotron 3.5 ASR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nemotron_transcribe.html">Nemotron Transcribe</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nemotron_voicechat.html">NemotronLabs VoiceChat</a></li>
-<li class="toctree-l2"><a class="reference internal" href="personaplex.html">PersonaPlex</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cosmos3_nano.html">Cosmos3 Nano serving</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nemotron_diarization.html">Nemotron 3 Diarization</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fish_audio.html">Fish Audio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="fishaudio_s2_pro.html">Fish Audio S2-Pro</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fishaudio_drama3.html">Fish Audio Drama 3</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fun_audio_llm.html">FunAudioLLM</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="fun_cosyvoice3.html">Fun-CosyVoice3</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fun_asr.html">Fun-ASR-Nano</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/openbmb.html">OpenBMB</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="minicpm_o.html">MiniCPM-o</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/bilibili.html">Bilibili</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gpt_sovits.html">GPT-SoVITS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_translate.html">Index-Translate Omni and Index-Echo</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="companies/boson_ai.html">Boson AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="higgs_tts.html">Higgs TTS</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/minimax.html">MiniMax</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="minimax_music3.html">MiniMax Music 3</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/cohere.html">Cohere</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cohere_asr_v2.html">Cohere Transcribe 2 Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/dots_studio.html">Dots Studio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dots_tts.html">dots.tts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/adventists_ai.html">Adventists AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="sophon_realtime.html">Sophon-Realtime</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fireredteam.html">FireRedTeam</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="firered_tts3.html">FireRedTTS3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fish_audio.html">Fish Audio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="fishaudio_drama3.html">Fish Audio Drama 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fishaudio_realtime1_mini.html">Fish Audio Realtime1-Mini</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fishaudio_s2_pro.html">Fish Audio S2-Pro</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fun_audio_llm.html">FunAudioLLM</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="fun_asr.html">Fun-ASR-Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fun_cosyvoice3.html">Fun-CosyVoice3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/google_deepmind.html">Google DeepMind</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="magenta_rt3.html">Magenta RealTime 3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="haru.html">Haru</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/inclusionai.html">InclusionAI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="llada2_uni.html">LLaDA2.0-Uni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming3_asr.html">Ming-3.0-asr-tiny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming3_audio.html">Ming-3.0-audio-flash</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming3_tts.html">Ming-3.0-TTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming_omni.html">Ming-Omni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming_tts.html">Ming-Omni-TTS</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="companies/map.html">M·A·P</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="yue2.html">YuE2</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/inclusionai.html">InclusionAI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="ming_omni.html">Ming-Omni</a></li>
-<li class="toctree-l2"><a class="reference internal" href="llada2_uni.html">LLaDA2.0-Uni</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ming_tts.html">Ming-Omni-TTS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ming3_asr.html">Ming-3.0-asr-tiny</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ming3_audio.html">Ming-3.0-audio-flash</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ming3_tts.html">Ming-3.0-TTS</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/minimax.html">MiniMax</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="minimax_music3.html">MiniMax Music 3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/mistral_ai.html">Mistral AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="voxtral_tts.html">Voxtral TTS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/nvidia.html">NVIDIA</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cosmos3_nano.html">Cosmos3 Nano serving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nemotron_diarization.html">Nemotron 3 Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nemotron3_5_asr.html">Nemotron 3.5 ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nemotron_transcribe.html">Nemotron Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nemotron_voicechat.html">NemotronLabs VoiceChat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="personaplex.html">PersonaPlex</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="companies/openai.html">OpenAI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Whisper ASR</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/openbmb.html">OpenBMB</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="minicpm_o.html">MiniCPM-o</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/openmoss.html">OpenMOSS</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="moss_transcribe_diarize.html">MOSS-Transcribe-Diarize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="moss_tts.html">MOSS-TTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="moss_tts_local.html">MOSS-TTS-Local</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/qwen.html">Qwen</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="qwen3_asr.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qwen3_omni.html">Qwen3-Omni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qwen3_tts.html">Qwen3-TTS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/soul_ai_lab.html">Soul AI Lab</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="flashhead.html">FlashHead</a></li>
+<li class="toctree-l2"><a class="reference internal" href="liveact.html">SoulX-LiveAct</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="companies/tencent.html">Tencent</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -318,29 +361,10 @@
 <li class="toctree-l2"><a class="reference internal" href="zonos3.html">Zonos3</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/autoark_ai.html">AutoArk AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="arkasr.html">ARK-ASR-3B</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/mistral_ai.html">Mistral AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="voxtral_tts.html">Voxtral TTS</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/dots_studio.html">Dots Studio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="dots_tts.html">dots.tts</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fireredteam.html">FireRedTeam</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="firered_tts3.html">FireRedTTS3</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="haru.html">Haru</a></li>
-</ul>
-</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="companies/other.html">Other</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="ellsa2.html">ELLSA 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="miburi.html">MIBURI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sglive.html">SGLive: Voice Computer Use</a></li>
 </ul>
 </details></li>
 </ul>
@@ -360,29 +384,42 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Developer Reference</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/main.html">Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/contribution_guide.html">Contribution Guide</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../developer_reference/mlx/index.html">Native MLX</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../developer_reference/mlx/long_audio.html">ASR long-recording measurements</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer_reference/sections/architecture_and_runtime.html">Architecture &amp; Runtime</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/main.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/apiserver_design.html">API Server Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/pipeline.html">Pipeline Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/communication.html">Communication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/config.html">Config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/adding_parameters.html">Adding a Parameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/reference_encode_service.html">Reference Encode Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/rl_admin_control.html">RL Admin Control</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/apiserver_design.html">API Server Design</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/pipeline.html">Pipeline Overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/config.html">Config</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/adding_parameters.html">Adding a Parameter</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/communication.html">Communication</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/reference_encode_service.html">Reference Encode Service</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/profiler.html">Request-level profiler</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_concurrency_profile.html">Qwen3-ASR High-Concurrency Benchmark and Bottleneck Profile</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_dflash_benchmarks.html">Qwen3-ASR DFlash Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/full_duplex_guide.html">Full-Duplex Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_bench.html">TTS benchmark runbook</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_model_integration.html">TTS Model Integration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/asr_bench.html">ASR benchmark runbook</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/omni_offline_bench.html">MiniCPM-o offline benchmark runbook</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/rl_admin_control.html">RL Admin Control</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/ci_labels.html">CI Workflows and Labels</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer_reference/bump_version.html">Bumping the SGLang Pin</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer_reference/sections/model_and_feature_guides.html">Model &amp; Feature Guides</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/tts_model_integration.html">TTS Model Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/full_duplex_guide.html">Full-Duplex Guide</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../developer_reference/mlx/index.html">Native MLX</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer_reference/mlx/long_audio.html">ASR long-recording measurements</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer_reference/sections/benchmarks_and_profiling.html">Benchmarks &amp; Profiling</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/profiler.html">Request-level profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/asr_bench.html">ASR benchmark runbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/tts_bench.html">TTS benchmark runbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/omni_offline_bench.html">MiniCPM-o offline benchmark runbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/qwen3_asr_concurrency_profile.html">Qwen3-ASR High-Concurrency Benchmark and Bottleneck Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/qwen3_asr_dflash_benchmarks.html">Qwen3-ASR DFlash Benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/omni_reference_results.html">Omni Understanding Reference Results, May 2026</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer_reference/sections/contributing_and_ci.html">Contributing &amp; CI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/contribution_guide.html">Contribution Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/ci_labels.html">CI Workflows and Labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/bump_version.html">Bumping the SGLang Pin</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -621,6 +658,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-configuration">Server Configuration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encoder-cuda-graph">Encoder CUDA Graph</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breakable-prefill-cuda-graph">Breakable Prefill CUDA Graph</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dense-prefill-cuda-graph">Dense Prefill CUDA Graph</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prefill-coalescing">Prefill Coalescing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#async-decode">Async Decode</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-decoding">Speculative Decoding</a></li>
@@ -664,7 +702,7 @@ sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span c
 </div>
 <p>Pipeline startup defaults to <code class="docutils literal notranslate"><span class="pre">mem_fraction_static=0.50</span></code> on NPU and <code class="docutils literal notranslate"><span class="pre">0.85</span></code> elsewhere. Set <code class="docutils literal notranslate"><span class="pre">stages.asr.engine.mem_fraction_static</span></code> in a pipeline YAML to override this budget; explicit values take precedence, including <code class="docutils literal notranslate"><span class="pre">0.85</span></code> on NPU. Direct Python calls to <code class="docutils literal notranslate"><span class="pre">create_sglang_whisper_asr_executor</span></code> bypass pipeline configuration and retain the original <code class="docutils literal notranslate"><span class="pre">mem_fraction_static:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">0.85</span></code> default; pass <code class="docutils literal notranslate"><span class="pre">0.50</span></code> explicitly when needed.</p>
 <p>NPU decode graphs are disabled by default so Whisper can use the existing attention backend with ordinary decode. Prefill graph and compilation settings are preserved. Explicit graph overrides retain their precedence, but re-enabling NPU decode graphs is outside the validated scope. Ordinary decode can reduce throughput.</p>
-<p>The encoder uses NPU SDPA; the encoder CUDA Graph and optional dense-prefill optimizations described below apply to CUDA only.</p>
+<p>The encoder uses NPU SDPA; the encoder CUDA Graph and the dense prefill CUDA Graph described below apply to CUDA only.</p>
 </section>
 <section id="server-configuration">
 <h2>Server Configuration<a class="headerlink" href="#server-configuration" title="Link to this heading">#</a></h2>
@@ -748,6 +786,21 @@ enabled, override the ASR stage:</p>
 <span class="w">  </span><span class="nt">asr</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">engine</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">cuda_graph_backend_prefill</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">disabled</span>
+</pre></div>
+</div>
+</section>
+<section id="dense-prefill-cuda-graph">
+<h2>Dense Prefill CUDA Graph<a class="headerlink" href="#dense-prefill-cuda-graph" title="Link to this heading">#</a></h2>
+<p>When the pre-LM encoder and the prefill CUDA Graph above are on, as they are by default, Whisper on CUDA also captures
+its whole decoder prefill as one CUDA Graph per batch size, so disabling the prefill graph disables this one too. A
+prefill batch replays it when every request has the default four-token prompt, no cached prefix and full encoder
+states, which is the shape of ordinary transcription and translation once the language is known. Any other batch, for
+example the language detection prefill that a request without a language sends first, one for srt or vtt timestamps,
+a longer prompt or logprobs, uses the breakable graph above. To turn off only the dense graph:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">stages</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">asr</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enable_dense_prefill_cuda_graph</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </pre></div>
 </div>
 </section>
@@ -972,7 +1025,7 @@ for response formats and other ASR models.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">language</span></code></p></td>
 <td><p>string</p></td>
 <td><p>unset</p></td>
-<td><p>Optional source-language hint; on translations this is a SGLang-Omni extension</p></td>
+<td><p>Source language, such as <code class="docutils literal notranslate"><span class="pre">fr</span></code>; unset, it is detected from the audio. On translations this is a SGLang-Omni extension</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prompt</span></code></p></td>
 <td><p>string</p></td>
@@ -1022,7 +1075,7 @@ for response formats and other ASR models.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">return_language_probability</span></code></p></td>
 <td><p>bool</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p>Return <code class="docutils literal notranslate"><span class="pre">sglext.language_probability</span></code> (see <a class="reference internal" href="#no-speech-and-language-probabilities"><span class="std std-ref">No-Speech and Language Probabilities</span></a>)</p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">sglext.language_probability</span></code> and <code class="docutils literal notranslate"><span class="pre">sglext.language</span></code> (see <a class="reference internal" href="#no-speech-and-language-probabilities"><span class="std std-ref">No-Speech and Language Probabilities</span></a>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -1031,6 +1084,7 @@ for response formats and other ASR models.</p>
 or <code class="docutils literal notranslate"><span class="pre">translate</span></code>); it is not a public form field. The route uses the ASR stage
 default unless the pipeline is configured another way. For smoke tests, keep
 the request minimal and use <code class="docutils literal notranslate"><span class="pre">response_format=json</span></code>.</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">language</span></code>, a transcription first detects it with one extra decoder step on the same audio, which picks the most likely language as openai-whisper’s <code class="docutils literal notranslate"><span class="pre">detect_language</span></code> does, and then transcribes in that language. This holds for greedy, beam and streaming requests; <code class="docutils literal notranslate"><span class="pre">verbose_json</span></code> reports the detected language, and so does <code class="docutils literal notranslate"><span class="pre">sglext.language</span></code> with <code class="docutils literal notranslate"><span class="pre">return_language_probability=true</span></code>. Requests take a code such as <code class="docutils literal notranslate"><span class="pre">fr</span></code>; responses name the language, such as <code class="docutils literal notranslate"><span class="pre">french</span></code>, as OpenAI’s <code class="docutils literal notranslate"><span class="pre">verbose_json</span></code> does. A long upload detects once, on the first chunk with speech, and every chunk uses that language. English-only (<code class="docutils literal notranslate"><span class="pre">*.en</span></code>) checkpoints transcribe in English. Naming <code class="docutils literal notranslate"><span class="pre">language</span></code> skips the extra step.</p>
 <p>For both transcription and translation, <code class="docutils literal notranslate"><span class="pre">srt</span></code> and <code class="docutils literal notranslate"><span class="pre">vtt</span></code> request Whisper’s
 model-derived segment timestamps. Non-streaming subtitle requests are
 supported; <code class="docutils literal notranslate"><span class="pre">stream=true</span></code> with either subtitle format returns HTTP 400.</p>
@@ -1049,13 +1103,20 @@ supported; <code class="docutils literal notranslate"><span class="pre">stream=t
 <span class="w">  </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"sglext"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"n_best"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="p">{</span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"cum_logprob"</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.14</span><span class="p">,</span><span class="w"> </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.005</span><span class="p">,</span><span class="w"> </span><span class="nt">"finish_reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stop"</span><span class="p">}</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"cum_logprob"</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.14</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.07</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"finish_reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stop"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"token_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">286</span><span class="p">,</span><span class="w"> </span><span class="mi">50257</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"token_logprobs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-0.12</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.02</span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">cum_logprob</span></code> is the hypothesis’s raw cumulative log-probability and <code class="docutils literal notranslate"><span class="pre">score</span></code> is <code class="docutils literal notranslate"><span class="pre">cum_logprob</span></code> divided by the number of generated tokens, which is the order of the list. Selection and stopping follow Hugging Face <code class="docutils literal notranslate"><span class="pre">generate</span></code> with <code class="docutils literal notranslate"><span class="pre">num_beams</span></code>, <code class="docutils literal notranslate"><span class="pre">length_penalty=1.0</span></code> and <code class="docutils literal notranslate"><span class="pre">early_stopping=False</span></code>, and every beam gets Whisper’s suppress, begin-suppress and timestamp rules before selection. <code class="docutils literal notranslate"><span class="pre">beam_search_diversity_rate</span></code> adds <code class="docutils literal notranslate"><span class="pre">rate</span> <span class="pre">*</span> <span class="pre">parent_beam_index</span></code> to each candidate’s ranking, where <code class="docutils literal notranslate"><span class="pre">parent_beam_index</span></code> is the previous-step rank (from 0) of the beam the candidate extends, as TensorRT-LLM’s beam search kernel does; the returned log-probabilities stay raw. Set <code class="docutils literal notranslate"><span class="pre">beam_search_diversity_mode=rank</span></code> to add <code class="docutils literal notranslate"><span class="pre">rate</span> <span class="pre">*</span> <span class="pre">(rank_within_parent</span> <span class="pre">%</span> <span class="pre">beam_width)</span></code> instead, the rule #4331 first specified; which of the two transcribes better at a given rate depends on the model.</p>
+<p><code class="docutils literal notranslate"><span class="pre">token_ids</span></code> and <code class="docutils literal notranslate"><span class="pre">token_logprobs</span></code> list the generated decoder tokens after the prompt (including the ending stop token when <code class="docutils literal notranslate"><span class="pre">finish_reason</span></code> is <code class="docutils literal notranslate"><span class="pre">stop</span></code>) and each token’s unrenormalized log-probability without the diversity bonus (with <code class="docutils literal notranslate"><span class="pre">repetition_penalty</span></code> other than 1, <code class="docutils literal notranslate"><span class="pre">token_logprobs</span></code> and <code class="docutils literal notranslate"><span class="pre">cum_logprob</span></code> are the penalized values, matching Hugging Face’s beam scores); <code class="docutils literal notranslate"><span class="pre">cum_logprob</span></code> equals their sum up to float32 rounding, and <code class="docutils literal notranslate"><span class="pre">score</span></code> is <code class="docutils literal notranslate"><span class="pre">cum_logprob</span></code> divided by the number of generated tokens, which orders the list. Selection and stopping follow Hugging Face <code class="docutils literal notranslate"><span class="pre">generate</span></code> with <code class="docutils literal notranslate"><span class="pre">num_beams</span></code>, <code class="docutils literal notranslate"><span class="pre">length_penalty=1.0</span></code> and <code class="docutils literal notranslate"><span class="pre">early_stopping=False</span></code>, and every beam gets Whisper’s suppress, begin-suppress and timestamp rules before selection. <code class="docutils literal notranslate"><span class="pre">beam_search_diversity_rate</span></code> adds <code class="docutils literal notranslate"><span class="pre">rate</span> <span class="pre">*</span> <span class="pre">parent_beam_index</span></code> to each candidate’s ranking, where <code class="docutils literal notranslate"><span class="pre">parent_beam_index</span></code> is the previous-step rank (from 0) of the beam the candidate extends, as TensorRT-LLM’s beam search kernel does; the returned log-probabilities exclude the diversity bonus. Set <code class="docutils literal notranslate"><span class="pre">beam_search_diversity_mode=rank</span></code> to add <code class="docutils literal notranslate"><span class="pre">rate</span> <span class="pre">*</span> <span class="pre">(rank_within_parent</span> <span class="pre">%</span> <span class="pre">beam_width)</span></code> instead, the rule #4331 first specified; which of the two transcribes better at a given rate depends on the model.</p>
 <p>Greedy and beam requests share one server and one decode step, and beam requests take the async-decode lookahead as greedy requests do. A beam step selects its candidates on the device when it launches and commits them after it resolves, so a group runs one more step after the step that finishes it, and that step is discarded. A decode step whose batch also holds a timestamped greedy request runs without the lookahead, as it does without beams.</p>
 <p><code class="docutils literal notranslate"><span class="pre">beam_search_length_penalty</span></code> and <code class="docutils literal notranslate"><span class="pre">beam_search_early_stopping</span></code> replace the two Hugging Face defaults above and behave like <code class="docutils literal notranslate"><span class="pre">generate</span></code>’s <code class="docutils literal notranslate"><span class="pre">length_penalty</span></code> and <code class="docutils literal notranslate"><span class="pre">early_stopping</span></code>. <code class="docutils literal notranslate"><span class="pre">score</span></code> becomes <code class="docutils literal notranslate"><span class="pre">cum_logprob</span></code> divided by the number of generated tokens raised to the length penalty, so <code class="docutils literal notranslate"><span class="pre">0</span></code> ranks by the raw log-probability. <code class="docutils literal notranslate"><span class="pre">false</span></code> stops once the best running beam, scored at its current length, cannot beat the worst finished hypothesis; <code class="docutils literal notranslate"><span class="pre">true</span></code> stops as soon as <code class="docutils literal notranslate"><span class="pre">beam_width</span></code> hypotheses are finished; <code class="docutils literal notranslate"><span class="pre">never</span></code> scores the running beam at <code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code> instead when the length penalty is positive. TensorRT-LLM’s defaults, <code class="docutils literal notranslate"><span class="pre">length_penalty=0</span></code> and <code class="docutils literal notranslate"><span class="pre">early_stopping=1</span></code>, are <code class="docutils literal notranslate"><span class="pre">beam_search_length_penalty=0</span></code> and <code class="docutils literal notranslate"><span class="pre">beam_search_early_stopping=true</span></code> here.</p>
 <p><code class="docutils literal notranslate"><span class="pre">repetition_penalty</span></code> reaches beam requests the way TensorRT-LLM’s beam search and Hugging Face <code class="docutils literal notranslate"><span class="pre">generate</span></code> apply it: after the log-softmax, the log-probability of a token already in a beam’s sequence, decoder prompt included, is multiplied by the penalty, and the other tokens’ log-probabilities are left as they are. Greedy requests use SGLang’s penalty, which scales the logits before the softmax and counts generated tokens only.</p>
@@ -1078,13 +1139,14 @@ supported; <code class="docutils literal notranslate"><span class="pre">stream=t
 <span class="w">  </span><span class="nt">"sglext"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"n_best"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"no_speech_prob"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0021</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"language_probability"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9873</span>
+<span class="w">    </span><span class="nt">"language_probability"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9873</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"english"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Both come from the decoder’s distribution at <code class="docutils literal notranslate"><span class="pre">&lt;|startoftranscript|&gt;</span></code>, computed from the raw logits during prefill, as openai-whisper computes them. <code class="docutils literal notranslate"><span class="pre">no_speech_prob</span></code> is the probability of the no-speech token over the whole vocabulary. <code class="docutils literal notranslate"><span class="pre">language_probability</span></code> is the probability of the request’s language over the language tokens alone: the <code class="docutils literal notranslate"><span class="pre">language</span></code> the request names; when unset, English on <code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code> and the detected language on <code class="docutils literal notranslate"><span class="pre">/v1/audio/translations</span></code>; or the detected language on a language-detection request. A request has one value of each, so all hypotheses in <code class="docutils literal notranslate"><span class="pre">sglext.n_best</span></code> share them. A <code class="docutils literal notranslate"><span class="pre">prompt</span></code> sits before <code class="docutils literal notranslate"><span class="pre">&lt;|startoftranscript|&gt;</span></code> and so changes both.</p>
-<p><code class="docutils literal notranslate"><span class="pre">json</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_json</span></code> carry them on both <code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code> and <code class="docutils literal notranslate"><span class="pre">/v1/audio/translations</span></code>. Either field returns HTTP 400 with <code class="docutils literal notranslate"><span class="pre">stream=true</span></code> and with audio long enough to be split into chunks, because each chunk has its own values.</p>
+<p>Both come from the decoder’s distribution at <code class="docutils literal notranslate"><span class="pre">&lt;|startoftranscript|&gt;</span></code>, computed from the raw logits during prefill, as openai-whisper computes them. <code class="docutils literal notranslate"><span class="pre">no_speech_prob</span></code> is the probability of the no-speech token over the whole vocabulary. <code class="docutils literal notranslate"><span class="pre">language_probability</span></code> is the probability of the request’s language over the language tokens alone: the <code class="docutils literal notranslate"><span class="pre">language</span></code> the request names, or the detected one when it names none or only detects the language. <code class="docutils literal notranslate"><span class="pre">return_language_probability=true</span></code> also returns that language in <code class="docutils literal notranslate"><span class="pre">sglext.language</span></code>. A request has one value of each, so all hypotheses in <code class="docutils literal notranslate"><span class="pre">sglext.n_best</span></code> share them. A <code class="docutils literal notranslate"><span class="pre">prompt</span></code> sits before <code class="docutils literal notranslate"><span class="pre">&lt;|startoftranscript|&gt;</span></code> and so changes both.</p>
+<p><code class="docutils literal notranslate"><span class="pre">json</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_json</span></code> carry them on both <code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code> and <code class="docutils literal notranslate"><span class="pre">/v1/audio/translations</span></code>, and <code class="docutils literal notranslate"><span class="pre">stream=true</span></code> returns them on the terminal <code class="docutils literal notranslate"><span class="pre">transcript.text.done</span></code> event. When <code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code> splits a long upload into chunks, <code class="docutils literal notranslate"><span class="pre">json</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_json</span></code> return per-chunk entries in <code class="docutils literal notranslate"><span class="pre">sglext.chunk_probabilities</span></code> (each with <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code>, and the requested probability fields), omitting RMS-skipped silent chunks and leaving top-level <code class="docutils literal notranslate"><span class="pre">sglext.no_speech_prob</span></code> and <code class="docutils literal notranslate"><span class="pre">sglext.language_probability</span></code> unset; when <code class="docutils literal notranslate"><span class="pre">return_language_probability=true</span></code>, top-level <code class="docutils literal notranslate"><span class="pre">sglext.language</span></code> names the upload’s language (either the requested one or the language detected on the first chunk with speech). Plain-text <code class="docutils literal notranslate"><span class="pre">text</span></code> responses carry no <code class="docutils literal notranslate"><span class="pre">sglext</span></code>.</p>
 </section>
 <section id="long-audio">
 <h2>Long Audio<a class="headerlink" href="#long-audio" title="Link to this heading">#</a></h2>
@@ -1464,11 +1526,11 @@ contain Whisper special tokens.</p></li>
       </div>
     </a>
     <a class="right-next"
-       href="companies/nvidia.html"
+       href="companies/openbmb.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">NVIDIA</p>
+        <p class="prev-next-title">OpenBMB</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1495,6 +1557,7 @@ contain Whisper special tokens.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-configuration">Server Configuration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encoder-cuda-graph">Encoder CUDA Graph</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breakable-prefill-cuda-graph">Breakable Prefill CUDA Graph</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dense-prefill-cuda-graph">Dense Prefill CUDA Graph</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prefill-coalescing">Prefill Coalescing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#async-decode">Async Decode</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-decoding">Speculative Decoding</a></li>
@@ -1540,7 +1603,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 09, 2026.
+  Last updated on Dec 18, 2026.
   <br/>
 </p>
   </div>
